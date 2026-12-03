@@ -1,16 +1,16 @@
 cff-version: 1.2.0
-message: Please cite the corresponding manuscript if you wish to acknowledge this
-  work.
+message: "Please cite the corresponding manuscript if you wish to acknowledge this work."
 title: A367082-Greedy-Sequence
 type: software
 authors:
-- name: Anonymous contributors
+  - name: Anonymous contributors
+repository-code: https://github.com/ZvAuctr/A367082-Greedy-Sequence
 preferred-citation:
   type: unpublished
   authors:
-  - name: Anonymous contributors
-  title: Almost-Surjectivity and Special-Prime Obstructions in the Greedy Sequence
-    A367082
+    - name: Anonymous contributors
+  title: "Almost-Surjectivity and Special-Prime Obstructions in the Greedy Sequence A367082"
   year: 2026
   filename: paper/manuscript.pdf
-  notes: AI-assisted research manuscript. Public manuscript URL pending.
+  url: https://github.com/ZvAuctr/A367082-Greedy-Sequence/blob/main/paper/manuscript.pdf
+  notes: "AI-assisted research manuscript."
