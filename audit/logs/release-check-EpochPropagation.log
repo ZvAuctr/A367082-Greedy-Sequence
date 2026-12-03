@@ -1,0 +1,4 @@
+Lean 4.33.1; exit 1
+EpochPropagation.lean:50:27: error(lean.unknownIdentifier): Unknown constant `Nat.le_induction`
+'EpochPropagation.locate' depends on axioms: [propext, Quot.sound]
+'EpochPropagation.unbounded_events_of_local_rules' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]

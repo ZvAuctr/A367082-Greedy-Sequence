@@ -1,0 +1,8 @@
+'PrimeGreedy.exceptional_cofactors' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PrimeGreedy.choice_of_square_and_power' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PrimeGreedy.missing_power_tail' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PrimeGreedy.coverage_iff_two_given_odd' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PrimeGreedy.side_output_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PrimeGreedy.choice_of_common_multiplier' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PrimeGreedy.choice_swap' depends on axioms: [propext]
+'PrimeGreedy.choice_of_successor_pair' depends on axioms: [propext, Classical.choice, Quot.sound]

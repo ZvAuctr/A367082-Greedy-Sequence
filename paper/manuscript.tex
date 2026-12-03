@@ -1,0 +1,414 @@
+% Options for packages loaded elsewhere
+\PassOptionsToPackage{unicode}{hyperref}
+\PassOptionsToPackage{hyphens}{url}
+%
+\documentclass[
+  11pt,
+]{article}
+\usepackage{amsmath,amssymb}
+\usepackage{iftex}
+\ifPDFTeX
+  \usepackage[T1]{fontenc}
+  \usepackage[utf8]{inputenc}
+  \usepackage{textcomp} % provide euro and other symbols
+\else % if luatex or xetex
+  \usepackage{unicode-math} % this also loads fontspec
+  \defaultfontfeatures{Scale=MatchLowercase}
+  \defaultfontfeatures[\rmfamily]{Ligatures=TeX,Scale=1}
+\fi
+\usepackage{lmodern}
+\ifPDFTeX\else
+  % xetex/luatex font selection
+  \setmainfont[]{DejaVu Sans}
+  \setmonofont[]{DejaVu Sans Mono}
+\fi
+% Use upquote if available, for straight quotes in verbatim environments
+\IfFileExists{upquote.sty}{\usepackage{upquote}}{}
+\IfFileExists{microtype.sty}{% use microtype if available
+  \usepackage[]{microtype}
+  \UseMicrotypeSet[protrusion]{basicmath} % disable protrusion for tt fonts
+}{}
+\makeatletter
+\@ifundefined{KOMAClassName}{% if non-KOMA class
+  \IfFileExists{parskip.sty}{%
+    \usepackage{parskip}
+  }{% else
+    \setlength{\parindent}{0pt}
+    \setlength{\parskip}{6pt plus 2pt minus 1pt}}
+}{% if KOMA class
+  \KOMAoptions{parskip=half}}
+\makeatother
+\usepackage{xcolor}
+\usepackage[margin=23mm]{geometry}
+\setlength{\emergencystretch}{3em} % prevent overfull lines
+\providecommand{\tightlist}{%
+  \setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}}
+\setcounter{secnumdepth}{-\maxdimen} % remove section numbering
+\ifLuaTeX
+  \usepackage{selnolig}  % disable illegal ligatures
+\fi
+\usepackage{bookmark}
+\IfFileExists{xurl.sty}{\usepackage{xurl}}{} % add URL line breaks if available
+\urlstyle{same}
+\hypersetup{
+  hidelinks,
+  pdfcreator={LaTeX via pandoc}}
+
+\author{}
+\date{}
+
+\begin{document}
+
+\section{Almost-Surjectivity and Special-Prime Obstructions in the
+Greedy Sequence
+A367082}\label{almost-surjectivity-and-special-prime-obstructions-in-the-greedy-sequence-a367082}
+
+\subsection{Abstract}\label{abstract}
+
+We prove that every positive integer having an odd prime divisor occurs
+in this greedy sequence. We characterize the remaining permutation
+question by adjacency events in prime intervals. Infinitely many
+successful intervals would imply infinitely many primes in the union of
+the Mersenne and Fermat families; sufficiency of arithmetic eligibility
+alone is not established.
+
+Research draft, 2 December 2026. Indexing in this note starts at one.
+
+\subsection{Statement}\label{statement}
+
+Start with 1,2. Given the last two terms, choose the largest prime
+dividing exactly one of them. When their sets of prime divisors agree,
+choose the smallest prime dividing neither. Append the least positive
+unused multiple of the chosen prime. These are the seeds in the worked
+example and data of \href{https://oeis.org/A367082}{OEIS A367082}. Its
+title leaves the first seed unspecified in print. Each step exists by
+finiteness of the history and infinitude of primes. The use of unused
+terms gives injectivity.
+
+\subsection{Which recurrence is
+studied?}\label{which-recurrence-is-studied}
+
+Throughout this paper and its Lean results we use the written OEIS rule
+with the seeds 1, 2. Write S(x) for the set of prime divisors of x. When
+S(x) and S(y) differ, the text selects the largest prime in their
+\textbf{symmetric difference}. The Mathematica listing on the same entry
+instead forms the product of the primes in their \textbf{union} and
+chooses its largest prime factor in this branch. For equal supports both
+rules select the smallest prime outside the common support. Both then
+output the least unused positive multiple of the selected prime.
+
+The first disagreement occurs at the sixth term. The common prefix is 1,
+2, 4, 3, 6. The last two supports are \{3\} and \{2, 3\}. The written
+rule selects 2 and outputs 8; the listing selects 3 and outputs 9. The
+published sixth term is 8. This identifies the written rule as the
+interpretation supported by the example and published prefix. The
+distinction matters in the proofs: the common factor q in kq and pq
+cancels when comparing their supports under the written rule, whereas
+the union retains q. The theorems here concern the symmetric-difference
+trajectory only. \href{https://oeis.org/A367082}{OEIS entry, data and
+program} · \href{https://oeis.org/A367082/b367082.txt}{OEIS indexed
+table}
+
+\textbf{Theorem.} Every odd prime is chosen infinitely often. Every
+positive integer with an odd prime factor occurs. The omitted set is
+either empty or a tail of the powers of two. In particular the image has
+natural density one, and the permutation conjecture is equivalent to
+infinitely many choices of 2.
+
+\subsection{Preliminary results from the preceding
+cycle}\label{preliminary-results-from-the-preceding-cycle}
+
+Fix a fresh prime Q\textgreater2 (no term in the prefix is divisible by
+Q). Inductively every prime factor in the prefix is \textless Q. Indeed
+the usual choice s is a previous factor, and in the fallback Q is
+eligible, so s≤Q. Since sQ is unused, the output sk has 1≤k≤Q. Unless Q
+enters, both factors are \textless Q. This proves the induction from
+1,2. In particular there can be only finitely many terms with Q still
+fresh, as they are distinct and at most (Q−1)². The first divisible term
+is Q or sQ with s\textless Q prime. In the second case the next choice
+is Q, the largest distinguishing factor, and the output is Q. These
+facts prove that the primes themselves occur exactly once in increasing
+order and that Q occurs by one-based position (Q−1)²+2. Counting
+distinct products sk with prime s\textless Q and k\textless Q instead
+gives the bound 3+\textbar\{sk : s\textless Q prime,
+1≤k\textless Q\}\textbar. These facts appeared in the preceding cycle.
+
+Every positive multiple of an infinitely chosen prime p occurs. A
+missing multiple m would bound every output selected by p from above,
+contrary to distinctness. Conversely complete coverage forces
+arbitrarily late choices of each prime because only p can generate its
+powers beyond the seeds.
+
+\subsection{Long intervals with one largest
+prime}\label{long-intervals-with-one-largest-prime}
+
+Write b(q) for the index of the first term divisible by q. For
+consecutive primes q\textless R call the indices from b(q) through
+b(R)−1 the q-interval. All prime factors there are ≤q. The first term is
+either q or sq; after the latter the next term is q.
+
+For q≥11 the first term must have the product form. A direct
+introduction requires a fallback because q was absent. Then every
+smaller prime divides each of the two preceding terms. Their product of
+distinct prime factors is at least the primorial over primes
+\textless q, which exceeds (q−1)². To see this, start with
+210\textgreater100 at q=11. By Bertrand's postulate the next prime
+R\textless2q, and q(q−1)²\textgreater4q² for q≥11. This propagates the
+strict inequality. It contradicts the preceding prefix bound. For a
+product birth sq, every sk with 1≤k\textless q is used before b(q), by
+minimality. Consequently b(q)≥q.
+
+The q-interval lengths are unbounded on every tail. Otherwise
+b(q)≤Cπ(q)+O(1) for all large primes, contradicting b(q)≥q and the
+classical zero density of the primes. Only zero density is needed here.
+One elementary justification is the finite sieve bound: the upper
+density of primes is at most the proportion of residues coprime to any
+fixed primorial P, namely ∏(1−1/p) over its prime factors. These
+products tend to zero, since their reciprocals, expanded as geometric
+series, dominate the partial harmonic sums through the largest prime in
+P.
+
+Call an output \textbf{regular for q} if its selected prime is q. In the
+q-interval any q-divisible output chosen by s≠q must be sq. Indeed sR is
+unused before that output, so its cofactor is ≤R\textless2q. The only
+positive multiple of q in that range is q. This includes the product
+birth. Consequently q times a composite cofactor can only be output by
+choosing q within this interval.
+
+Once q appears, two successive terms in the interval cannot both be
+indivisible by q. Starting from its birth, any mixed pair forces the
+choice q (all other factors are smaller). If two consecutive terms are
+divisible, an indivisible next term again forms a mixed pair. In
+particular a non-q-divisible term at index j inside the interval forces
+a regular output at j+1 if this lies in the interval. Here its
+predecessor is divisible, including at the left boundary since the birth
+itself is divisible. A block of outputs containing no regular output
+contains at most two consecutive divisible side outputs before a third
+divisible side output becomes impossible: any such first two are sq,tq
+for distinct primes s,t\textless q; their distinguishing prime is
+max(s,t), whose product with q was already used. If the next term
+remains in the interval it must be indivisible or regular. Hence a
+regular-free block has at most three outputs (at most two divisible ones
+followed by at most one indivisible one). This applies for q≥11,
+including at birth. If L is the interval length and h its number of
+regular outputs, L≤4h+3. In particular arbitrarily late intervals
+contain arbitrarily many regular outputs.
+
+\subsection{Forcing an odd prime}\label{forcing-an-odd-prime}
+
+Fix an odd prime p and suppose choices of p have ended. Choose an
+interval after their last occurrence with q\textgreater p+2 and at least
+p+2 regular outputs. Multipliers of regular outputs strictly increase.
+By the time of the k-th regular output all q,2q,\ldots,kq have occurred:
+choosing q always fills the first missing slot. Before the birth none of
+those slots was occupied. The slot pq must be filled by choosing q,
+since the only alternative side output is chosen by p.~Let j be its
+index. There is at least one later regular output within the interval,
+since the position of pq in the regular subsequence is at most p.
+
+If its predecessor is divisible by q, that predecessor must also be
+regular. Indeed a nonregular divisible predecessor other than the birth
+must have a divisible predecessor of its own: a mixed pair ending just
+before a side output forces q, and two consecutive indivisible terms are
+impossible. More explicitly, a side output after the birth is produced
+from two divisible inputs. Then the pair ending with that side output
+has q in both terms and cannot select q at j. If the side output was the
+birth, the next regular output is q itself. Thus the predecessor of pq
+in this case is kq for k\textless p by monotonicity of the regular
+multipliers. Comparing kq and pq selects p, since every prime factor of
+k is \textless p and q cancels.
+
+If the predecessor is indivisible by q, the mixed pair ending at pq
+forces q once more. Its output is (p+1)q. All smaller slots have been
+used, and the even integer p+1≥4 is composite. This slot could neither
+have been prefilled by a side output nor by an earlier regular choice.
+Comparing pq and (p+1)q now selects p: every prime factor of p+1 is
+≤(p+1)/2\textless p.~In either case selection from the compared pair
+remains valid even if its output starts the next interval, since
+selection only uses the two inputs. This contradicts the cutoff. The
+argument holds for every odd prime.
+
+All integers with an odd prime factor therefore occur. If 2\^{}e with
+e≥1 were missing, the greedy choice 2 could never subsequently produce a
+higher power before filling that slot. Only 2 can generate such higher
+powers. Hence omissions, if present, are exactly a tail of the powers of
+two. At most floor(log₂ X)+1 integers up to X are omitted. This proves
+the density claim.
+
+\subsection{Audit, limitations and public-use
+material}\label{audit-limitations-and-public-use-material}
+
+The branch for an indivisible predecessor fails at p=2: its next
+multiplier can be 3, which is prime and larger than 2. The observed pair
+14,21 actually selects 3 (as an arithmetic pair), and more generally
+2q,3q selects 3 for primes q\textgreater3. Long intervals alone give no
+argument that choices of 2 continue. Infinitely many terms divisible by
+2 follows already from coverage of the 2 times odd integers;
+divisibility in outputs does not imply recurrence of the choice. No
+unconditional proof of the permutation conjecture or counterexample to
+it follows here.
+
+The \href{https://oeis.org/A367082/b367082.txt}{published b-file} has
+positions 87--89 equal to 46,92,81. Thus the fallback is used to produce
+the 89th term since the first two factor supports are both \{2,23\}. The
+example locates the first fallback at output position 4, although the
+comment refers to 3. The exact rule, previous Lean results and their
+scope are in \href{../lean/PrimeGreedy.lean}{PrimeGreedy.lean}.
+\href{../lean/EpochLocal.lean}{EpochLocal.lean} treats the arithmetic of
+side outputs and distinguishing primes. The global long-interval and
+odd-prime recurrence proofs above are mathematical proofs.
+
+\subsection{The remaining obstruction in
+A367082}\label{the-remaining-obstruction-in-a367082}
+
+Research draft, 2 December 2026. Use the seeds, rules, first-divisor
+index b(q), and q-interval of
+\hyperref[long-intervals-with-one-largest-prime]{All odd primes recur}.
+An interval ends immediately before the first multiple of the next prime
+R. An output in it is regular when generated by choosing q. A side
+output divisible by q has the form sq, generated by a prime s≠q. We
+assign a \textbf{choice} to the interval containing its \emph{later
+input}, even when its output is the birth of the next prime. This
+boundary convention matters.
+
+\textbf{Theorem.} The sequence is a permutation if and only if for
+infinitely many primes q≥11 there occur, as consecutive terms in the
+q-interval, the values q² and q·2ᵈ in either order, where
+\textbar q−2ᵈ\textbar=1. In particular a positive answer to the
+permutation conjecture implies there are infinitely many primes in the
+union of the Mersenne and Fermat primes. Infinitude of that union alone
+has not been shown sufficient. The condition here includes actual
+adjacency in the sequence.
+
+\textbf{Proof.} Call such a pair a trigger. It forces a choice of 2
+because its inputs have prime supports \{q\} and \{2,q\}. It suffices to
+prove that if triggers cease then choices of 2 cease. We first give the
+local analysis at q≥11.
+
+At birth the term is cq for a prime c\textless q; the first following
+term is q. A choice made using the input immediately preceding birth and
+the birth term is q. After birth no two successive inputs in the
+interval are indivisible by q, and any mixed pair selects q. Thus a
+choice of 2 from the interval must come from two q-multiples. Any
+regular multiplier k satisfies k\textless R\textless2q (the unused qR
+gives the bound and R has not yet appeared). After a regular output kq,
+all slots iq for i≤k are occupied. Any q-multiple produced by a side
+choice s is exactly sq. These statements were proved in the companion
+note.
+
+Suppose first that the \emph{second} input is a side output sq with
+s\textgreater2. If the first was regular kq, novelty of sq forces
+k\textless s, so s distinguishes the two inputs and 2 cannot be
+selected. If the first was another side output tq, novelty gives t≠s,
+and again s distinguishes them. This disposes also of a possible
+fallback. A side output with s=2 requires a prior choice of 2 and
+permanently occupies the unique side slot 2q for the interval. If
+instead the \emph{first} input is a side output followed by a regular
+q-output, it must be the birth. Indeed every post-birth divisible side
+output is generated from two divisible inputs, since a mixed pair
+chooses q and a consecutive indivisible pair is impossible. The pair
+ending at that side output then has q in both numbers and cannot
+immediately select q. At birth the pair cq,q selects c.~This is the only
+side-first/regular-second case.
+
+It remains to classify two consecutive regular q-outputs kq,lq. Their
+positive multipliers strictly increase. Here k≥2 since the first regular
+output is q, immediately followed by a choice of c from cq,q. Every
+skipped slot between k and l was consumed on a side choice, so each
+skipped multiplier is prime. An interior even integer would be composite
+since k≥2. Thus either l=k+1 or l=k+2 with both endpoints even. In the
+latter case both terms are even, excluding 2 from both branches of the
+rule. In the former case k,l are coprime and exactly one is even. For 2
+to be selected all odd prime factors of either multiplier other than q
+must cancel. None can cancel by coprimality. The odd multiplier is
+\textgreater1 and \textless2q, so it must equal q. The even multiplier
+is \textless2q and hence cannot have the odd prime factor q; it is a
+power of 2. This is exactly a trigger.
+
+Now take an interval with \textbf{no trigger}. If c≠2, there can be no
+first choice of 2 assigned to the interval. The birth pair selects c,
+the two-regular case has been excluded, and for a second input 2q
+generated on a side choice the first selection of 2 would already have
+happened. (A first input 2q generated regularly is covered by the
+two-regular or second-side analysis.) In particular the next prime
+cannot be born through a choice of 2. If c=2, the side slot 2q is
+already occupied at birth. The \emph{only} choice of 2 assigned to the
+interval is therefore the one from the birth pair 2q,q. If the next
+prime is also born through a choice of 2, its birth must consequently be
+immediately after q, giving b(R)=b(q)+2.
+
+Suppose that beyond some q there are no triggers. Once an interval is
+born with c≠2, the preceding paragraph propagates this property to all
+later intervals and no further choices of 2 occur. The remaining
+possibility, that every sufficiently large prime is born with c=2, would
+give b(q)=2π(q)+O(1) from the same paragraph. But b(q)≥q and π(q)=o(q).
+Thus the remaining possibility cannot hold. We have proved that
+infinitely many choices of 2 are equivalent to infinitely many triggers.
+The odd-prime theorem now gives the permutation equivalence. If 2ᵈ−1 is
+prime, d is prime; if 2ᵈ+1 is prime, d is a power of two (factor the
+corresponding difference or odd-exponent sum of powers). This gives the
+necessary condition in the stated prime families. ∎
+
+\subsection{What this obstruction does and does not
+settle}\label{what-this-obstruction-does-and-does-not-settle}
+
+Even with infinitely many arithmetic candidates, an interval can
+terminate before q² or the neighbor is produced, or the two outputs can
+fail to be adjacent. For example in the tested prefix the consecutive
+inputs 31²=961 and 31·32=992 trigger 2 to produce the 168th term, 32.
+Mere occurrence of an even number, or even of q², is insufficient.
+Proving infinitely many successful intervals would in particular prove
+infinitude in the indicated union. Proving there are only finitely many
+successful intervals could disprove the permutation conjecture without
+settling either prime-family infinitude question.
+
+The source OEIS remarks already describe prime squares in long
+trajectories. We found no explicit assertion of this adjacency
+equivalence in the material reviewed. It is a candidate original result
+requiring independent scrutiny. The local prime-support claim is
+particularly suitable for Lean; the interval classification and global
+equivalence above are paper proofs. The main open question is whether
+the sequence actually produces infinitely many triggers. Stopping at
+this arithmetic obstruction avoids extrapolating from the scarcity of
+choices of 2 in a finite prefix.
+
+For context on the prime-family questions see
+\href{https://t5k.org/notes/conjectures/}{PrimePages, Prime Conjectures
+and Open Questions} and \href{https://www.mersenne.org/primes/}{GIMPS,
+Mersenne primes}. No infinitude theorem for either family is being used.
+
+The arithmetic forward and converse for a pair are kernel-checked in
+\href{../lean/EpochLocal.lean}{EpochLocal.lean}, in theorems
+\texttt{choice\_of\_square\_and\_power} and
+\texttt{exceptional\_cofactors}. The latter treats even and odd coprime
+cofactors rather than assuming consecutiveness. The
+\href{../experiments/experiment.log}{experiment log} reports both the
+observed trigger and the test of candidate multiplier pairs. In the
+5,000-term targeted prefix only q=31 triggered among the 109 complete
+intervals from q≥11. These small tests do not estimate the number of
+successful intervals over all primes.
+
+\subsection{Alternative termination argument and verification
+disclosure}\label{alternative-termination-argument-and-verification-disclosure}
+
+If 2 is chosen arbitrarily late, every multiple of 8 occurs by greedy
+minimality. Infinitely many such terms occur beyond every finite prefix.
+An endless succession of two-term intervals with births by 2 would have
+only q and 2q for odd primes q and so could not contain even a single
+multiple of 8. This replaces the final appeal to prime density. Prime
+density is still used earlier to produce long intervals. See
+PhaseFour.late\_eight in Recurrence.lean. This is an AI-assisted
+research draft without external peer review or assigned authorship.
+
+The independent ascending-search replay gives the q=17 interval as
+positions 68 through 81, with no qualifying adjacency, although 17=16+1.
+Thus eligibility need not produce a trigger in an individual interval.
+See prime\_test.py. Theorems triggers\_force\_recurrence and
+infinite\_special\_of\_unbounded\_triggers check the implications out of
+unbounded actual neighboring pairs; the converse classification and odd
+recurrence are paper proofs. The global permutation question remains
+open in this work. Related work:
+\href{https://arxiv.org/abs/math/0204011}{Lagarias, Rains and Sloane,
+The EKG Sequence}, whose predecessor and minimization rules differ.
+
+\end{document}

@@ -1,0 +1,4 @@
+5434 admissible consecutive regular multiplier pairs, 3 triggers.
+109 complete prime intervals; 579 eligible odd-prime cases: {'preceding': 47, 'side': 15, 'following': 517}
+Triggers (prime, output position) in complete intervals q>=11: [(31, 168)]
+Choices of 2, indexed by generated output: [(3, 1, 2, 4), (6, 3, 6, 8), (9, 9, 12, 10), (11, 10, 5, 14), (13, 14, 7, 16), (22, 49, 56, 18), (168, 961, 992, 32)]

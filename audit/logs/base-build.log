@@ -1,0 +1,8 @@
+'PrimeGreedy.prefix_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PrimeGreedy.first_divisor_forces_prime' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PrimeGreedy.divisor_appears_by' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PrimeGreedy.prime_appears_without_larger' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PrimeGreedy.prime_terms_in_order' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PrimeGreedy.coverage_iff_choice_unbounded' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PrimeGreedy.no_exclusive_prime_46_92' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PrimeGreedy.choice_after_46_92' depends on axioms: [propext, Classical.choice, Quot.sound]
