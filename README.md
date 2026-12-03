@@ -28,4 +28,6 @@ This is a voluntary scholarly request and does not impose any additional restric
 
 [Manuscript PDF](paper/manuscript.pdf) · [Citation metadata](CITATION.cff)
 
-Stable public manuscript URL: pending. Cite the repository revision used when referring to code or datasets.
+Manuscript URL: https://github.com/ZvAuctr/A367082-Greedy-Sequence/blob/main/paper/manuscript.pdf
+
+Cite the repository revision used when referring to code or datasets.
